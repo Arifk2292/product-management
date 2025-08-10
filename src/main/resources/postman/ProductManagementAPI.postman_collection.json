@@ -1,0 +1,119 @@
+{
+    "info": {
+        "name": "ProductManagementAPI",
+        "_postman_id": "uuid",
+        "description": "Postman collection for Product Management API",
+        "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    },
+    "item": [
+        {
+            "name": "Create Product",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\"name\":\"Laptop\",\"description\":\"High-end laptop\",\"price\":999.99,\"quantity\":10}"
+                },
+                "url": {
+                    "raw": "{{baseUrl}}/products",
+                    "host": ["{{baseUrl}}"],
+                    "path": ["products"]
+                }
+            }
+        },
+        {
+            "name": "Get All Products",
+            "request": {
+                "method": "GET",
+                "url": {
+                    "raw": "{{baseUrl}}/products",
+                    "host": ["{{baseUrl}}"],
+                    "path": ["products"]
+                }
+            }
+        },
+        {
+            "name": "Get Product By ID",
+            "request": {
+                "method": "GET",
+                "url": {
+                    "raw": "{{baseUrl}}/products/1",
+                    "host": ["{{baseUrl}}"],
+                    "path": ["products", "1"]
+                }
+            }
+        },
+        {
+            "name": "Update Product",
+            "request": {
+                "method": "PUT",
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\"name\":\"Updated Laptop\",\"description\":\"Updated description\",\"price\":1099.99,\"quantity\":15}"
+                },
+                "url": {
+                    "raw": "{{baseUrl}}/products/1",
+                    "host": ["{{baseUrl}}"],
+                    "path": ["products", "1"]
+                }
+            }
+        },
+        {
+            "name": "Delete Product",
+            "request": {
+                "method": "DELETE",
+                "url": {
+                    "raw": "{{baseUrl}}/products/1",
+                    "host": ["{{baseUrl}}"],
+                    "path": ["products", "1"]
+                }
+            }
+        },
+        {
+            "name": "Check Stock Availability",
+            "request": {
+                "method": "GET",
+                "url": {
+                    "raw": "{{baseUrl}}/products/1/stock?count=5",
+                    "host": ["{{baseUrl}}"],
+                    "path": ["products", "1", "stock"],
+                    "query": [
+                        {
+                            "key": "count",
+                            "value": "5"
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "name": "Get Products Sorted By Price",
+            "request": {
+                "method": "GET",
+                "url": {
+                    "raw": "{{baseUrl}}/products/sorted-by-price",
+                    "host": ["{{baseUrl}}"],
+                    "path": ["products", "sorted-by-price"]
+                }
+            }
+        }
+    ],
+    "variable": [
+        {
+            "key": "baseUrl",
+            "value": "http://localhost:8080"
+        }
+    ]
+}
